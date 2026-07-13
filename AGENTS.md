@@ -108,6 +108,24 @@ pnpm cherry-pick 03.04.01
 - For the exercise repo, also read `cohort-003-project/.claude/skills/` for project-specific instructions.
 - Do not commit subrepo contents — they are in `.gitignore`.
 
+## DPUA Moon Coordination
+
+- This repository is the single Moon project `ai-hero-dev`; the four course
+  snapshot directories remain ignored inputs and are never Moon members.
+- Use `moon query projects` before coordinated work and `moon ci` for the
+  child-owned validation/test gate. Proto installs the exact versions pinned in
+  `.prototools`; Node remains v22 or newer and pnpm remains the package manager.
+- Pull-request code runs on a hosted runner without a selector environment or
+  selector token. Merged `main` code uses a hosted pre-dispatch selector and
+  selects self-hosted execution when matching capacity is available.
+- Default-branch runner readback requires `DPUA_GITHUB_SELECTOR_TOKEN` as a
+  secret in the `dpua-selector` environment, restricted to `main`, with
+  repository `administration:read`. Missing or ambiguous readback fails before
+  the single workload starts; unavailable capacity falls back to hosted.
+- Roll back the adoption by reverting its child-owned PR and applying the root
+  reconciliation steps in `.ai/evidence/dpua-moon-adoption.json`; never delete
+  or track the ignored course snapshots during rollback.
+
 <!-- v3-ai-sdlc-init:start -->
 ## AI SDLC v3
 This repo follows the v3 AI-SDLC layout. See `.ai/matrix.json`, `.memory/human-override/`, and `docs/architecture/adr/`. Modules at `r3dlex/skills/ai-sdlc-init/modules/`.

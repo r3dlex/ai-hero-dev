@@ -1,0 +1,28 @@
+name: DPUA Moon CI
+
+# Pull requests are untrusted code. They run hosted and receive no selector
+# environment or administration-read token.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dpua-moon-pr-${{ github.event.pull_request.number }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  moon-ci:
+    name: DPUA Moon CI
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout pull request
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+      - name: Install pinned Proto toolchain
+        uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095 # v0
+        with:
+          auto-install: true
+      - name: Verify Moon adoption
+        run: moon ci

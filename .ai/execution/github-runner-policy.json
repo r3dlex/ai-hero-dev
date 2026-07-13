@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "runner_preference": "self-hosted",
+  "hosted_fallback": true,
+  "self_hosted_labels": [
+    "self-hosted",
+    "linux",
+    "x64"
+  ],
+  "hosted_image": "ubuntu-24.04",
+  "runner_scope": "repository",
+  "required_permission": "administration:read"
+}

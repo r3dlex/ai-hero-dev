@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "project_id": "ai-hero-dev",
+  "capabilities": {
+    "audit": {
+      "status": "supported",
+      "moon_target": "ai-hero-dev:audit"
+    },
+    "test": {
+      "status": "supported",
+      "moon_target": "ai-hero-dev:test"
+    },
+    "build": {
+      "status": "blocked",
+      "reason_code": "NO_BUILDABLE_ROOT",
+      "evidence": "The coordination root has no package manifest, compilable source, or artifact contract; ignored course snapshots are independently owned.",
+      "remediation": "Add a child-root package manifest, owned source, artifact contract, and tests before defining an ai-hero-dev:build task."
+    }
+  }
+}

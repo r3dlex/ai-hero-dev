@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dpua-moon-adoption.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "goal", "repository", "project_id", "identity", "guidance", "capabilities_record", "local", "hosted", "rollback"],
+  "properties": {
+    "schema_version": { "const": "1.0" },
+    "goal": { "const": 14 },
+    "repository": { "const": "r3dlex/ai-hero-dev" },
+    "project_id": { "const": "ai-hero-dev" },
+    "identity": {
+      "type": "object",
+      "required": ["commit", "pull_request", "merged_ref"],
+      "properties": {
+        "commit": { "type": ["string", "null"] },
+        "pull_request": { "type": "object" },
+        "merged_ref": { "type": ["string", "null"] }
+      }
+    },
+    "guidance": { "type": "object" },
+    "capabilities_record": { "const": ".ai/execution/capabilities.json" },
+    "local": { "type": "object" },
+    "hosted": { "type": "object" },
+    "rollback": { "type": "object" }
+  }
+}
