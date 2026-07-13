@@ -58,19 +58,31 @@ test("tracked adoption paths and rollback manifest stay in lockstep", () => {
   assert.equal(evidence.hosted.runner_policy.selector_permission, "administration:read");
   assert.equal(evidence.local.evidence_state, "complete");
   assert.ok(evidence.local.results.every(({ conclusion }) => conclusion === "success"));
-  assert.equal(evidence.identity.commit, null);
-  assert.equal(evidence.identity.pull_request.url, null);
-  assert.equal(evidence.hosted.run_url, null);
-  assert.equal(evidence.hosted.conclusion, null);
+  assert.match(evidence.identity.commit, /^[a-f0-9]{40}$/);
+  assert.equal(evidence.identity.pull_request.number, 3);
+  assert.match(evidence.identity.pull_request.url, /\/pull\/3$/);
+  assert.match(evidence.hosted.run_url, /\/actions\/runs\/\d+$/);
+  assert.equal(evidence.hosted.conclusion, "success");
   assert.ok(evidence.rollback.remove_paths.includes(".moon"));
   assert.ok(evidence.rollback.preserve_paths.includes("setup.sh"));
   assert.ok(evidence.rollback.restore_paths.includes(".gitignore"));
   assert.match(readFileSync(join(root, ".gitignore"), "utf8"), /^\.moon\/cache\/$/m);
 });
 
-test("hosted completion gate rejects collect-on-pr placeholders", () => {
+test("hosted completion gate rejects collect-on-pr placeholders", async (t) => {
+  const target = await fixture();
+  t.after(() => rmSync(target, { recursive: true, force: true }));
+  const evidencePath = join(target, ".ai/evidence/dpua-moon-adoption.json");
+  const evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
+  evidence.identity.commit = null;
+  evidence.identity.pull_request = { number: null, url: null, head_sha: null };
+  evidence.hosted.evidence_state = "collect-on-pr";
+  evidence.hosted.run_url = null;
+  evidence.hosted.conclusion = null;
+  evidence.hosted.observed_at = null;
+  writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`);
   assert.throws(
-    () => execFileSync(process.execPath, [verifier, "--root", root, "--require-hosted"], { stdio: "pipe" }),
+    () => execFileSync(process.execPath, [verifier, "--root", target, "--require-hosted"], { stdio: "pipe" }),
     /hosted evidence is incomplete/i,
   );
 });
@@ -81,6 +93,9 @@ test("completed hosted status is invalid without PR and run identity", async (t)
   const evidencePath = join(target, ".ai/evidence/dpua-moon-adoption.json");
   const evidence = JSON.parse(readFileSync(evidencePath, "utf8"));
   evidence.hosted.evidence_state = "complete";
+  evidence.identity.commit = null;
+  evidence.identity.pull_request = { number: null, url: null, head_sha: null };
+  evidence.hosted.run_url = null;
   evidence.hosted.conclusion = "success";
   writeFileSync(evidencePath, `${JSON.stringify(evidence, null, 2)}\n`);
   assert.throws(() => verify(target), /commit identity|pull request|run URL/i);
