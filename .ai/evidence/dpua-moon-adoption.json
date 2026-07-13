@@ -4,11 +4,11 @@
   "repository": "r3dlex/ai-hero-dev",
   "project_id": "ai-hero-dev",
   "identity": {
-    "commit": null,
+    "commit": "bbd06ddcd8d975a7d869e115928381c4b7d145c7",
     "pull_request": {
-      "number": null,
-      "url": null,
-      "head_sha": null
+      "number": 3,
+      "url": "https://github.com/r3dlex/ai-hero-dev/pull/3",
+      "head_sha": "bbd06ddcd8d975a7d869e115928381c4b7d145c7"
     },
     "merged_ref": null
   },
@@ -58,10 +58,10 @@
       "trusted_default_branch": ".github/workflows/dpua-moon-trusted-ci.yml"
     },
     "check_name": "DPUA Moon CI",
-    "evidence_state": "collect-on-pr",
-    "run_url": null,
-    "conclusion": null,
-    "observed_at": null,
+    "evidence_state": "complete",
+    "run_url": "https://github.com/r3dlex/ai-hero-dev/actions/runs/29229333975",
+    "conclusion": "success",
+    "observed_at": "2026-07-13T06:33:43Z",
     "runner_policy": {
       "default": "self-hosted",
       "hosted_fallback": true,
