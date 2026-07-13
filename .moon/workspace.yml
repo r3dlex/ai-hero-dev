@@ -1,0 +1,9 @@
+$schema: 'https://moonrepo.dev/schemas/workspace.json'
+
+# The course repositories are ignored snapshots, not members of this project.
+projects:
+  ai-hero-dev: '.'
+
+vcs:
+  client: 'git'
+  defaultBranch: 'main'

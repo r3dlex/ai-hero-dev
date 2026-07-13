@@ -1,0 +1,59 @@
+name: DPUA Moon Trusted CI
+
+# Only merged default-branch code may enter the secret-bearing selector.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dpua-moon-main-${{ github.repository_id }}-${{ github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  select:
+    name: Select one executor
+    runs-on: ubuntu-24.04
+    environment: dpua-selector
+    outputs:
+      executor: ${{ steps.selector.outputs.executor }}
+      runs_on: ${{ steps.selector.outputs.runs_on }}
+      dispatch_id: ${{ steps.selector.outputs.dispatch_id }}
+    steps:
+      - name: Checkout trusted default-branch commit
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Select before dispatch
+        id: selector
+        env:
+          DPUA_GITHUB_SELECTOR_TOKEN: ${{ secrets.DPUA_GITHUB_SELECTOR_TOKEN }}
+          DPUA_DISPATCH_ID: ${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          DPUA_DECISION_PATH: ${{ runner.temp }}/dpua-selector/decision.json
+        run: |
+          mkdir -p "$RUNNER_TEMP/dpua-selector"
+          node tools/ci/github-executor-selector.mjs
+      - name: Persist selector decision
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: dpua-selector-${{ steps.selector.outputs.dispatch_id }}
+          path: ${{ runner.temp }}/dpua-selector/decision.json
+          if-no-files-found: error
+
+  moon-ci:
+    name: DPUA Moon Trusted CI
+    needs: select
+    runs-on: ${{ fromJSON(needs.select.outputs.runs_on) }}
+    steps:
+      - name: Checkout trusted default-branch commit
+        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4
+        with:
+          ref: ${{ github.sha }}
+      - name: Install pinned Proto toolchain
+        uses: moonrepo/setup-toolchain@261c62cb5b0f580c7be7c8cd0f023a2e96756095 # v0
+        with:
+          auto-install: true
+      - name: Verify Moon adoption
+        run: moon ci

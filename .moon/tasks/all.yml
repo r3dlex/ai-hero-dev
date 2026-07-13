@@ -1,0 +1,31 @@
+$schema: 'https://moonrepo.dev/schemas/tasks.json'
+
+tasks:
+  audit:
+    command: 'node tools/ci/verify-dpua-adoption.mjs'
+    inputs:
+      - '.prototools'
+      - '.moon/**/*'
+      - '.github/workflows/dpua-moon-ci.yml'
+      - '.github/workflows/dpua-moon-trusted-ci.yml'
+      - '.ai/execution/github-runner-policy.json'
+      - '.ai/execution/capabilities.json'
+      - '.ai/evidence/dpua-moon-adoption.json'
+      - '.ai/evidence/dpua-moon-adoption.schema.json'
+      - '.gitignore'
+      - 'AGENTS.md'
+      - 'CLAUDE.md'
+      - 'moon.yml'
+      - 'setup.sh'
+      - 'tools/ci/verify-dpua-adoption.mjs'
+      - 'tools/ci/github-executor-selector.mjs'
+  test:
+    command: 'node --test tests/dpua-moon-adoption.test.mjs'
+    inputs:
+      - 'tests/dpua-moon-adoption.test.mjs'
+      - 'tools/ci/verify-dpua-adoption.mjs'
+      - 'tools/ci/github-executor-selector.mjs'
+  ci:
+    deps:
+      - 'ai-hero-dev:audit'
+      - 'ai-hero-dev:test'

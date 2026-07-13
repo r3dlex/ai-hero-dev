@@ -18,6 +18,7 @@ dist/
 build/
 /.react-router/
 *.tsbuildinfo
+.moon/cache/
 
 # SQLite (from cohort-003-project)
 *.db

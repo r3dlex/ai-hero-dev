@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0",
+  "goal": 14,
+  "repository": "r3dlex/ai-hero-dev",
+  "project_id": "ai-hero-dev",
+  "identity": {
+    "commit": "bbd06ddcd8d975a7d869e115928381c4b7d145c7",
+    "pull_request": {
+      "number": 3,
+      "url": "https://github.com/r3dlex/ai-hero-dev/pull/3",
+      "head_sha": "bbd06ddcd8d975a7d869e115928381c4b7d145c7"
+    },
+    "merged_ref": null
+  },
+  "guidance": {
+    "files_read": [
+      "AGENTS.md",
+      "CLAUDE.md"
+    ],
+    "constraints_preserved": [
+      "node-22-or-newer",
+      "pnpm-only",
+      "ignored-snapshots-remain-untracked",
+      "setup-entrypoint-preserved"
+    ]
+  },
+  "capabilities_record": ".ai/execution/capabilities.json",
+  "local": {
+    "evidence_state": "complete",
+    "observed_at": "2026-07-13T06:28:34Z",
+    "results": [
+      {
+        "command": "node tools/ci/verify-dpua-adoption.mjs",
+        "conclusion": "success",
+        "summary": "Adoption, capability, evidence, workflow, and rollback contract validated."
+      },
+      {
+        "command": "node --test tests/dpua-moon-adoption.test.mjs",
+        "conclusion": "success",
+        "summary": "Local positive, negative, selector, and trust-boundary tests passed."
+      },
+      {
+        "command": "moon query projects",
+        "conclusion": "success",
+        "summary": "Exactly one project was returned: ai-hero-dev."
+      },
+      {
+        "command": "moon ci",
+        "conclusion": "success",
+        "summary": "Child-root audit and test tasks passed; build remains explicitly blocked."
+      }
+    ]
+  },
+  "hosted": {
+    "host": "github",
+    "workflows": {
+      "pull_request": ".github/workflows/dpua-moon-ci.yml",
+      "trusted_default_branch": ".github/workflows/dpua-moon-trusted-ci.yml"
+    },
+    "check_name": "DPUA Moon CI",
+    "evidence_state": "complete",
+    "run_url": "https://github.com/r3dlex/ai-hero-dev/actions/runs/29229333975",
+    "conclusion": "success",
+    "observed_at": "2026-07-13T06:33:43Z",
+    "runner_policy": {
+      "default": "self-hosted",
+      "hosted_fallback": true,
+      "selection": "hosted-control-plane-before-dispatch",
+      "self_hosted_labels": [
+        "self-hosted",
+        "linux",
+        "x64"
+      ],
+      "hosted_image": "ubuntu-24.04",
+      "hosted_preference": "reviewed default-branch runner_preference=hosted policy change",
+      "selector_secret": "DPUA_GITHUB_SELECTOR_TOKEN",
+      "selector_permission": "administration:read",
+      "protected_environment": "dpua-selector",
+      "deployment_branch_policy": "default-branch-only",
+      "pull_request_executor": "hosted-without-selector-secret",
+      "fail_closed_without_runner_readback": true,
+      "workload_paths": 1
+    }
+  },
+  "rollback": {
+    "strategy": "git-revert-child-pr",
+    "remove_paths": [
+      ".github/workflows/dpua-moon-ci.yml",
+      ".github/workflows/dpua-moon-trusted-ci.yml",
+      ".ai/execution/github-runner-policy.json",
+      ".ai/execution/capabilities.json",
+      ".moon",
+      ".prototools",
+      ".ai/evidence/dpua-moon-adoption.json",
+      ".ai/evidence/dpua-moon-adoption.schema.json",
+      "moon.yml",
+      "tests/dpua-moon-adoption.test.mjs",
+      "tools/ci/github-executor-selector.mjs",
+      "tools/ci/verify-dpua-adoption.mjs"
+    ],
+    "restore_paths": [
+      "AGENTS.md",
+      ".gitignore"
+    ],
+    "preserve_paths": [
+      "setup.sh",
+      "cohort-003-project",
+      "cohort-003-skill-building",
+      "skills",
+      "ai-hero-cli"
+    ],
+    "root_reconciliation": [
+      "remove the ai-hero-dev Moon projection from the umbrella rollout",
+      "remove the ai-hero-dev child evidence record",
+      "mark the DPUA cohort partial until adoption is restored"
+    ]
+  }
+}
